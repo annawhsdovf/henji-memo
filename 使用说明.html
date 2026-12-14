@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>痕迹备忘录 · 作品包说明（给组员）</title>
+<style>
+  :root{
+    --paper:#F8EDD2; --paper-hi:#FCF5E2; --ink:#1D1812; --seal:#B4442C; --seal-deep:#8A2718;
+    --rule:rgba(29,24,18,.16);
+    --serif:"Noto Serif SC","Songti SC","Source Han Serif SC",STZhongsong,SimSun,serif;
+    --kai:"Kaiti SC",KaiTi,STKaiti,"Songti SC",serif;
+    --mono:"IBM Plex Mono","Cascadia Mono",Consolas,"Courier New",monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(900px 520px at 12% -6%,rgba(255,206,140,.16),transparent 62%),
+      repeating-linear-gradient(2.4deg,rgba(0,0,0,.18) 0 1.5px,transparent 1.5px 7px),
+      linear-gradient(158deg,#3B2D20 0%,#2A2016 38%,#1D1610 74%,#171009 100%);
+    background-attachment:fixed;
+    color:var(--ink);font-family:var(--serif);
+    -webkit-font-smoothing:antialiased;
+    padding:44px 18px 64px;
+  }
+  .sheet{
+    position:relative;max-width:960px;margin:0 auto;padding:56px 64px 52px;
+    background:
+      radial-gradient(120% 90% at 16% -4%,#FEF9EB 0%,#FCF5E3 32%,#F6EBCF 68%,#EBDCB8 100%);
+    box-shadow:0 30px 70px rgba(0,0,0,.6),0 8px 18px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.8),inset 0 0 120px rgba(150,112,58,.16);
+    transform:rotate(-.25deg);
+  }
+  .sheet::before{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.055;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size:240px 240px;
+  }
+  .sheet::after{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:26px;pointer-events:none;
+    border-right:1px dashed rgba(180,68,44,.34);
+    background:linear-gradient(90deg,rgba(226,206,168,.36),rgba(226,206,168,0));
+  }
+  .inner{position:relative;z-index:1}
+  .kicker{font-family:var(--mono);font-size:13px;letter-spacing:.24em;color:var(--seal);margin:0}
+  h1{font-family:var(--kai);font-weight:400;font-size:52px;line-height:1.15;letter-spacing:.06em;margin:14px 0 0}
+  .sub{font-size:16px;line-height:1.95;color:rgba(29,24,18,.74);margin:14px 0 0}
+  .stamp{
+    position:absolute;right:56px;top:58px;width:96px;height:96px;border:3px double rgba(180,68,44,.78);
+    border-radius:6px;transform:rotate(-9deg);display:flex;align-items:center;justify-content:center;
+    font-family:var(--kai);font-size:26px;letter-spacing:.12em;color:rgba(180,68,44,.82);line-height:1.15;
+    text-align:center;filter:url(#ink);mix-blend-mode:multiply;
+  }
+  .rule{height:2px;width:88px;background:var(--seal);opacity:.75;margin:22px 0 0}
+  h2{font-family:var(--kai);font-weight:400;font-size:29px;letter-spacing:.08em;margin:44px 0 0;padding-top:18px;border-top:1px solid var(--rule);display:flex;align-items:baseline;gap:14px}
+  h2 em{font-family:var(--mono);font-style:normal;font-size:13px;letter-spacing:.16em;color:var(--seal)}
+  h3{font-size:17px;margin:24px 0 8px;letter-spacing:.02em}
+  p,li{font-size:15.5px;line-height:1.95;color:rgba(29,24,18,.86)}
+  p{margin:10px 0}
+  ul,ol{margin:8px 0;padding-left:22px}
+  li{margin:5px 0}
+  b{color:var(--ink)}
+  a{color:var(--seal-deep);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  code{font-family:var(--mono);font-size:13.5px;background:rgba(180,68,44,.09);padding:1px 6px;border-radius:3px;color:#7A2A1A}
+  pre{font-family:var(--mono);font-size:13.5px;line-height:1.85;background:rgba(29,24,18,.055);border-left:3px solid rgba(180,68,44,.55);padding:14px 18px;margin:12px 0;overflow:auto;color:rgba(29,24,18,.84)}
+  .links{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0 4px}
+  .link-card{background:rgba(255,253,244,.62);border:1px solid rgba(29,24,18,.18);padding:16px 18px;box-shadow:0 2px 0 rgba(29,24,18,.06)}
+  .link-card small{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--seal);margin-bottom:4px}
+  .link-card b{display:block;font-size:16px;margin-bottom:4px}
+  .link-card span{font-size:13.5px;line-height:1.7;color:rgba(29,24,18,.68);word-break:break-all}
+  .link-card a{font-family:var(--mono);font-size:13.5px}
+  table{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:14px}
+  th,td{padding:8px 8px;border-bottom:1px solid rgba(29,24,18,.13);text-align:left;vertical-align:top;line-height:1.55}
+  th{font-family:var(--mono);font-size:12.5px;letter-spacing:.1em;color:rgba(29,24,18,.56);font-weight:400;border-bottom:1px solid rgba(29,24,18,.34)}
+  td.n{font-family:var(--mono);font-size:13px;color:rgba(29,24,18,.7);white-space:nowrap}
+  .ok{color:var(--seal-deep);font-weight:600}
+  .wip{color:rgba(29,24,18,.5)}
+  .tip{background:rgba(180,68,44,.07);border:1px solid rgba(180,68,44,.26);padding:14px 18px;margin:16px 0;font-size:14.5px;line-height:1.9}
+  .tip b{color:var(--seal-deep)}
+  .foot{margin-top:42px;padding-top:16px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;color:rgba(29,24,18,.5)}
+  @media (max-width:720px){
+    .sheet{padding:34px 24px 32px 38px;transform:none}
+    h1{font-size:38px}
+    .stamp{display:none}
+    .links{grid-template-columns:1fr}
+    h2{font-size:24px}
+    table{font-size:13px}
+    th,td{padding:6px 5px}
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="ink" x="-20%" y="-20%" width="140%" height="140%">
+    <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</defs></svg>
+
+<main class="sheet"><div class="inner">
+  <p class="kicker">TRACE-2025-001　｜　组内传递稿　｜　2026.12.14</p>
+  <h1>痕迹备忘录 · 作品包说明</h1>
+  <p class="sub">这一页是给组员看的：包里有啥、在线链接怎么用、十八页各归谁、自己那几页怎么改。<br>不用装任何软件，也不用注册任何建站平台。</p>
+  <div class="stamp">组内<br>传阅</div>
+  <span class="rule"></span>
+
+  <h2><em>01</em>三十秒上手</h2>
+  <ul>
+    <li><b>自己看</b>：把压缩包解压，双击 <code>index.html</code>（Edge / Chrome 都行），断网也能跑。</li>
+    <li><b>发群里</b>：整包发，<b>不要只发 index.html</b>——它要带上同目录的 <code>shared/</code> 才有样式和翻页。</li>
+    <li><b>在线看 / 在线改</b>：用下面两个链接（浏览器直接打开，不用装东西）。</li>
+  </ul>
+  <div class="links">
+    <div class="link-card">
+      <small>在线浏览 · 发群里谁都能打开</small>
+      <b>直接体验整站</b>
+      <span><a href="https://workbuddy.link/p/sBbgegwlnYAxs51EKIs3DO" target="_blank" rel="noopener">https://workbuddy.link/p/sBbgegwlnYAxs51EKIs3DO</a></span>
+    </div>
+    <div class="link-card">
+      <small>协作编辑 · 组员登录后可一起改</small>
+      <b>WorkBuddy 资料库</b>
+      <span><a href="https://www.workbuddy.cn/space/d/sBbgegwlnYAxs51EKIs3DO" target="_blank" rel="noopener">https://www.workbuddy.cn/space/d/sBbgegwlnYAxs51EKIs3DO</a></span>
+    </div>
+  </div>
+
+  <h3>怎么翻、怎么点</h3>
+  <ul>
+    <li>点纸面空白处、点右下角 <b>→</b>：下一页；点 <b>←</b>：上一页（键盘 ← → 也行）。一路退到最前，封面会<b>重新封好</b>，绳结和「拆封 UNSEAL」都会回来。</li>
+    <li>右侧四张索引签：点哪张跳到哪一幕；当前这一幕的签会自己放大、提亮、压一道朱线，和鼠标悬停时一个样。</li>
+    <li>封面上：点档案袋 / 绳结 /「拆封 UNSEAL」都能拆封；尺子、便签、橡皮、倒下的章、回形针盒点一下会冒一句话。</li>
+  </ul>
+
+  <h2><em>02</em>包里有什么</h2>
+<pre>痕迹备忘录_作品包/
+├─ 使用说明.html          ← 本页
+├─ index.html             ← 整站唯一入口，十八页都在这一个文件里
+├─ 视觉规范.html          ← 色值、组件、施工进度、写法约定
+├─ shared/
+│   ├─ base.css           ← 全站色值、纸、印章、桌面（C 维护，别改）
+│   ├─ layout.css         ← 书页母版、翻页条、幕扉（C 维护，别改）
+│   ├─ p01.css            ← 封面专用
+│   ├─ p02.css            ← 对照表专用
+│   ├─ p1415.css          ← 清单与封存页专用
+│   └─ app.js             ← 翻页、标签高亮、状态机（C 维护，别改）
+└─ 预览截图/              ← 8 张 1440×900 关键屏（封面、对照表、三张幕扉、封存页等）</pre>
+
+  <h2><em>03</em>十八页，谁做哪页，现在什么状态</h2>
+  <p>写着「骨架」的页，壳子、标题、导语、图位说明都搭好了，只差你的正文和图；写着「完成」的页是 C 组已经做完的。</p>
+  <table>
+    <thead><tr><th>页</th><th>幕</th><th>标题</th><th>正文</th><th>图</th><th>状态</th></tr></thead>
+    <tbody>
+      <tr><td class="n">P01</td><td class="n">一</td><td>拆封：先从袋子里抽出一张空表</td><td class="n">C</td><td class="n">C</td><td class="ok">完成</td></tr>
+      <tr><td class="n">P02</td><td class="n">一</td><td>同一个账号，在七家平台上结局不同</td><td class="n">C</td><td class="n">C</td><td class="ok">完成</td></tr>
+      <tr><td class="n">P03</td><td class="n">一</td><td>立遗嘱的 90 后，遗嘱里多了哪一行</td><td class="n">A</td><td class="n">A</td><td class="wip">骨架</td></tr>
+      <tr><td class="n">P04</td><td class="n">一</td><td>四道门：账号、内容、钱、纪念各卡在哪</td><td class="n">A</td><td class="n">B</td><td class="wip">骨架</td></tr>
+      <tr><td class="n">P05</td><td class="n">二</td><td>【幕扉】第二幕　放久了会没</td><td class="n">C</td><td class="n">C</td><td class="ok">完成</td></tr>
+      <tr><td class="n">P06</td><td class="n">二</td><td>多久不登录，账号会被平台收回去</td><td class="n">A</td><td class="n">B</td><td class="wip">骨架</td></tr>
+      <tr><td class="n">P07</td><td class="n">二</td><td>平台清号时，清掉的到底是哪几样东西</td><td class="n">B</td><td class="n">B</td><td class="wip">骨架</td></tr>
+      <tr><td class="n">P08</td><td class="n">二</td><td>账号归平台，你只有使用权</td><td class="n">B</td><td class="n">B</td><td class="wip">骨架</td></tr>
+      <tr><td class="n">P09</td><td class="n">二</td><td>条款里写了纪念账号，产品里找不到入口</td><td class="n">A</td><td class="n">B</td><td class="wip">骨架</td></tr>
+      <tr><td class="n">P10</td><td class="n">三</td><td>【幕扉】第三幕　只剩钱</td><td class="n">C</td><td class="n">C</td><td class="ok">完成</td></tr>
+      <tr><td class="n">P11</td><td class="n">三</td><td>能拿回来的只有余额，聊天记录不行</td><td class="n">B</td><td class="n">A</td><td class="wip">骨架</td></tr>
+      <tr><td class="n">P12</td><td class="n">三</td><td>真实发生过的几次继承</td><td class="n">B</td><td class="n">A</td><td class="wip">骨架</td></tr>
+      <tr><td class="n">P13</td><td class="n">三</td><td>只有 B 站能生前预设，运营权仍在平台</td><td class="n">A</td><td class="n">A</td><td class="wip">骨架</td></tr>
+      <tr><td class="n">P14</td><td class="n">三</td><td>三个人，三种想要的处置方式</td><td class="n">B</td><td class="n">B</td><td class="wip">骨架</td></tr>
+      <tr><td class="n">P15</td><td class="n">三</td><td>七家协议比对：多数用的是同一套模板</td><td class="n">B</td><td class="n">B</td><td class="wip">骨架</td></tr>
+      <tr><td class="n">P16</td><td class="n">四</td><td>【幕扉】第四幕　由你决定</td><td class="n">C</td><td class="n">C</td><td class="ok">完成</td></tr>
+      <tr><td class="n">P17</td><td class="n">四</td><td>今天就能做的几件事</td><td class="n">C</td><td class="n">C</td><td class="ok">完成</td></tr>
+      <tr><td class="n">P18</td><td class="n">四</td><td>保管期限：这一栏留给你填</td><td class="n">C</td><td class="n">C</td><td class="ok">完成</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:13.5px;color:rgba(29,24,18,.6)">A / B / C 对应哪位组员，以群里之前约定的分工为准；C 组负责 P01、P02、P05、P10、P16、P17、P18。</p>
+
+  <h2><em>04</em>自己那几页怎么改</h2>
+  <ol>
+    <li><b>找到你的页</b>：在 <code>index.html</code> 里搜 <code>data-page="6"</code>（数字是页码），或直接搜标题文字，就能定位到那一个 <code>&lt;section&gt;</code>。每页只在自己的 section 里改，别动别人的。</li>
+    <li><b>写正文</b>：把 <code>.csh-main</code> 里的 <code>.todo</code> 和 <code>.proof</code> 两块整段删掉，换成真正的段落（沿用 <code>.cm</code> 里现成的 <code>p</code> / <code>.quote</code> / <code>.num</code> 样式，视觉规范 04 节有例子）。</li>
+    <li><b>放图</b>：把 <code>.csh-side .figslot</code> 里 <code>.fs-canvas</code> 的内容换成你自己的 <code>&lt;svg&gt;</code> 或 <code>&lt;canvas&gt;</code>，再去掉 <code>&lt;figure&gt;</code> 上的 <code>is-todo</code> 类；图注写在 <code>&lt;figcaption&gt;</code> 里。</li>
+    <li><b>改完自检</b>：浏览器里翻到这一页，确认没有文字溢出纸面、没有压到右下角箭头、四张索引签位置没变。</li>
+  </ol>
+  <div class="tip">
+    <b>改稿四条红线：</b><br>
+    ① 别改每页开头 <code>data-page / data-sec / data-title / data-seal</code> 和所有 <code>id</code>（翻页、索引签、备忘表、页码全靠它们）；<br>
+    ② 不要引外部字体、CDN、http 图片——老师要求零框架、零 CDN、断网能跑；<br>
+    ③ 不要自己加页或删页（页码和备忘表是全局联动的，要动先找 C）；<br>
+    ④ 只改文案时页面刷新就生效；如果动了 <code>shared/</code> 里的样式或脚本，记得把 <code>index.html</code> 顶部引用里的 <code>?v=9</code> 数字加一，避免老师那边看到旧缓存。
+  </div>
+
+  <h2><em>05</em>老师文件里有没有指定建站平台？</h2>
+  <p><b>没有指定，也不需要。</b>两份老师材料都翻过了：</p>
+  <ul>
+    <li><b>《工作流.rar》</b>：是课堂包「高考选科选题 Agent：分步课堂包」，共 7 轮（启动 Agent → 启发问题 → 查证设计 → 来源核验 → 反方编辑审议 → 修改复核 → 选题定稿）。全篇讲的是怎么和 AI 协作、怎么核证据，<b>没有提到任何建站平台或网页制作工具</b>。</li>
+    <li><b>《痕迹备忘录-P01与P15网页制作提示词（组员执行版）.docx》</b>：写明了技术基线——<b>原生 HTML5 + CSS3 + Vanilla JS，零框架、零 CDN，单页可离线跑通</b>；验收要求「断网 + 用 file:// 双击打开，全流程跑通、Network 面板零请求」；交付物是文件夹（<code>p01.html</code>、<code>p15.html</code>、<code>shared/base.css</code>、<code>shared/app.js</code>、<code>shared/export.js</code>、<code>assets/…</code>）。</li>
+  </ul>
+  <p>结论：最终交的仍然是一个<b>纯静态文件夹 / 压缩包</b>，双击就能看；在线链接只是方便大家传阅和改稿的临时载体。我们现在是「一个 <code>index.html</code> 装十八页 + <code>shared/</code>」的单页结构，和老师要求的「零框架、零 CDN、离线可跑」一致。需要向老师报备的两点：<b>页数由 15 页变成 18 页</b>（四幕各加了一张幕扉 P05 / P10 / P16），以及<b>文件名用 index.html 而非 p01.html / p15.html</b>（内容都在这一个文件里）。</p>
+
+  <h2><em>06</em>版本与联系</h2>
+  <ul>
+    <li>当前版本：<b>v9</b>（2026-12-14）—— 十八页齐全；封面拆封 / 重新封存、四张索引签跳转与高亮、封面五件小物交互、三张深牛皮幕扉、组员信息与配色统一。</li>
+    <li>发现样式串位、挪位、点不动：先在浏览器里 <b>Ctrl+F5</b> 强刷一次；仍不对，把页码和截图发群里，由 C 组统一改。</li>
+  </ul>
+
+  <div class="foot">
+    <span>痕迹备忘录 ｜ Z世代大学生数字身后事观察</span>
+    <span>章亦颜 · 窦夏宜 · 常一然 · 杨高琪 ｜ 指导老师 魏潇然</span>
+  </div>
+</div></main>
+</body>
+</html>

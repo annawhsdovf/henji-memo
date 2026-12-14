@@ -1,0 +1,97 @@
+/* ============================================================
+   P02 同一个账号，在七家平台上结局不同
+   一张对照表：五行命运 × 六家平台。表格用印刷线，不用色块卡片。
+   ============================================================ */
+.csh.is-wide .csh-body{display:flex;flex-direction:column;margin-top:18px}
+.csh.is-wide .p02-mat{flex:1 1 auto}
+
+.p02-mat{width:100%;border-collapse:collapse;table-layout:fixed}
+.p02-mat th,.p02-mat td{padding:0;vertical-align:middle}
+
+/* 表头：平台名 */
+.p02-mat thead th{
+  height:34px;text-align:left;padding:0 9px 7px;
+  font-family:var(--serif);font-size:13px;font-weight:600;letter-spacing:.04em;
+  color:var(--ink);border-bottom:1.6px solid rgba(29,24,18,.55);
+}
+.p02-mat thead th:first-child{
+  font-family:var(--mono);font-size:13px;font-weight:400;letter-spacing:.2em;
+  color:rgba(29,24,18,.48);padding-left:0;
+}
+.p02-mat thead th .idx{
+  display:block;font-family:var(--mono);font-size:13px;font-weight:400;
+  letter-spacing:.1em;color:rgba(29,24,18,.44);margin-top:2px;
+}
+
+/* 行标题：那一格命运 */
+.p02-mat tbody th{
+  text-align:left;padding:0 12px 0 0;width:172px;
+  font-family:var(--serif);font-size:13px;font-weight:400;letter-spacing:.02em;
+  color:rgba(29,24,18,.80);line-height:1.45;
+  border-bottom:1px solid rgba(78,113,131,.30);
+}
+.p02-mat tbody th i{
+  display:block;font-style:normal;font-family:var(--mono);font-size:13px;
+  letter-spacing:.14em;color:rgba(78,113,131,.9);margin-bottom:3px;
+}
+
+/* 格子 */
+.p02-mat td{height:auto;border-bottom:1px solid rgba(78,113,131,.30);position:relative}
+.p02-mat td .cell{padding:0 9px;display:block}
+.p02-mat .mk{
+  font-family:var(--serif);font-size:13px;line-height:1;margin-right:4px;
+  vertical-align:1px;
+}
+.p02-mat .vd{font-size:13px;letter-spacing:.01em;color:rgba(29,24,18,.88)}
+.p02-mat .nt{
+  display:block;margin-top:5px;font-family:var(--mono);font-size:13px;
+  letter-spacing:.03em;color:rgba(29,24,18,.54);
+}
+
+/* 四种状态：用印刷底纹区分，不用四种颜色 */
+.p02-mat td.s-y{background:rgba(78,113,131,.10)}
+.p02-mat td.s-y .mk{color:#3D6274}
+.p02-mat td.s-n{
+  background:repeating-linear-gradient(-45deg,rgba(29,24,18,.055) 0 1px,transparent 1px 7px);
+}
+.p02-mat td.s-n .mk{color:rgba(29,24,18,.42)}
+.p02-mat td.s-h{background:rgba(199,72,45,.075)}
+.p02-mat td.s-h .mk{color:var(--seal)}
+.p02-mat td.s-p{
+  background:radial-gradient(circle at 50% 50%,rgba(29,24,18,.10) .6px,transparent .8px) 0 0/7px 7px;
+}
+.p02-mat td.s-p .mk{color:rgba(29,24,18,.52)}
+.p02-mat td.s-x{background:rgba(255,255,255,.20)}
+.p02-mat td.s-x .mk{color:rgba(29,24,18,.26)}
+
+/* 表格下面：读法与定论 */
+.p02-mat tbody tr{height:70px}
+.p02-foot{flex:0 0 auto;
+  display:grid;grid-template-columns:1fr 330px;gap:30px;margin-top:12px;
+  align-items:start;
+}
+.p02-legend{display:flex;flex-wrap:wrap;gap:0 12px;margin:0 0 6px}
+.p02-legend span{
+  font-family:var(--mono);font-size:13px;letter-spacing:.05em;
+  color:rgba(29,24,18,.56);display:flex;align-items:center;gap:5px;
+}
+.p02-legend i{width:13px;height:13px;display:block;border:1px solid rgba(29,24,18,.16)}
+.p02-legend i.y{background:rgba(78,113,131,.28)}
+.p02-legend i.n{background:repeating-linear-gradient(-45deg,rgba(29,24,18,.28) 0 1px,transparent 1px 4px)}
+.p02-legend i.h{background:rgba(199,72,45,.24)}
+.p02-legend i.p{background:radial-gradient(circle,rgba(29,24,18,.34) .7px,transparent .9px) 0 0/4px 4px}
+.p02-legend i.x{background:rgba(255,255,255,.4)}
+.p02-notes{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+.p02-notes li{
+  font-family:var(--mono);font-size:13px;line-height:1.55;letter-spacing:.02em;
+  color:rgba(29,24,18,.48);padding-left:15px;position:relative;
+}
+.p02-notes li::before{
+  content:attr(data-n);position:absolute;left:0;top:0;color:rgba(199,72,45,.72);
+}
+.p02-call{
+  margin:0;padding:2px 0 2px 14px;border-left:2px solid rgba(199,72,45,.7);
+  font-family:var(--kai);font-size:14px;line-height:1.9;letter-spacing:.03em;
+  color:rgba(29,24,18,.88);
+}
+.p02-call b{font-weight:400;color:var(--seal)}

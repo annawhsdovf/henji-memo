@@ -1,0 +1,200 @@
+/* ============================================================
+   P14 / P15：动手的两页
+   P14 勾选清单 · P15 填期限、落章、导出
+   ============================================================ */
+
+/* ---------- P14 ---------- */
+.p14-list{list-style:none;margin:0;padding:0}
+.p14-list li{border-bottom:1px solid rgba(78,113,131,.26)}
+.p14-list li:first-child{border-top:1px solid rgba(78,113,131,.26)}
+.p14-list label{
+  display:grid;grid-template-columns:26px 1fr;gap:11px;align-items:start;
+  padding:14px 2px 13px;cursor:pointer;
+}
+.p14-list input{position:absolute;opacity:0;pointer-events:none}
+.p14-list .bx{
+  position:relative;width:17px;height:17px;margin-top:4px;
+  border:1.2px solid rgba(29,24,18,.46);
+  transition:border-color .18s var(--ease),background .18s var(--ease);
+}
+.p14-list label:hover .bx{border-color:rgba(29,24,18,.72)}
+/* 铅笔划的一道勾：两笔，第二笔略短、略歪 */
+.p14-list .bx::after{
+  content:"";position:absolute;left:2px;top:3px;width:9px;height:5px;
+  border-left:1.8px solid var(--seal);border-bottom:1.8px solid var(--seal);
+  transform:rotate(-42deg) scale(.2);transform-origin:left center;
+  opacity:0;transition:transform .2s var(--ease),opacity .12s var(--ease);
+}
+.p14-list input:checked ~ .bx::after{opacity:.92;transform:rotate(-42deg) scale(1)}
+.p14-list input:focus-visible ~ .bx{outline:2px solid var(--seal-hot);outline-offset:2px}
+.p14-list .tx b{
+  display:block;font-size:14px;font-weight:600;letter-spacing:.01em;
+  color:rgba(29,24,18,.92);transition:color .2s var(--ease);
+}
+.p14-list .tx em{
+  display:block;margin-top:3px;font-style:normal;
+  font-family:var(--kai);font-size:13px;line-height:1.82;
+  color:rgba(29,24,18,.56);letter-spacing:.01em;
+}
+.p14-list input:checked ~ .tx b{color:rgba(29,24,18,.62)}
+.p14-progress{
+  margin:18px 0 0;font-family:var(--kai);font-size:13px;letter-spacing:.06em;
+  color:rgba(29,24,18,.72);display:flex;align-items:baseline;gap:9px;
+}
+.p14-progress #p14-count{font-family:var(--serif);font-size:19px;color:var(--seal);font-weight:600}
+.p14-progress .hint{
+  font-family:var(--mono);font-size:13px;letter-spacing:.06em;color:rgba(29,24,18,.38);
+  margin-left:auto;text-align:right;line-height:1.65;
+}
+
+/* P14 数字块：三行，像表里的三行小计 */
+.num3{margin:24px 0 0;border-top:1.4px solid rgba(29,24,18,.42)}
+.num3 p{
+  display:flex;align-items:baseline;gap:11px;margin:0;
+  padding:10px 0;border-bottom:1px solid rgba(29,24,18,.16);
+}
+.num3 b{
+  font-family:var(--serif);font-size:30px;font-weight:600;line-height:1;
+  color:var(--seal);min-width:24px;
+}
+.num3 span{
+  font-family:var(--kai);font-size:13px;letter-spacing:.02em;
+  color:rgba(29,24,18,.72);
+}
+
+/* ---------- P15 ---------- */
+.p15-form{margin-top:2px}
+.p15-h{
+  margin:15px 0 8px;font-family:var(--mono);font-size:13px;
+  letter-spacing:.22em;color:rgba(29,24,18,.44);
+}
+/* 三个处置：不用按钮，用 P14 那套“方框＋铅笔勾”，
+   让全站的“可以选择”长得一样 */
+.p15-wish{display:flex;gap:20px;margin-top:2px}
+.p15-wish button{
+  position:relative;padding:2px 0 2px 23px;background:none;border:0;
+  font-family:var(--kai);font-size:14px;letter-spacing:.06em;
+  color:rgba(29,24,18,.78);transition:color .16s var(--ease);
+}
+.p15-wish button::before{
+  content:"";position:absolute;left:0;top:4px;width:15px;height:15px;
+  border:1.2px solid rgba(29,24,18,.46);
+  transition:border-color .16s var(--ease);
+}
+.p15-wish button::after{
+  content:"";position:absolute;left:2px;top:7px;width:9px;height:5px;
+  border-left:1.8px solid var(--seal);border-bottom:1.8px solid var(--seal);
+  transform:rotate(-42deg) scale(.2);transform-origin:left center;
+  opacity:0;transition:transform .2s var(--ease),opacity .12s var(--ease);
+}
+.p15-wish button:hover{color:var(--ink)}
+.p15-wish button:hover::before{border-color:rgba(29,24,18,.72)}
+.p15-wish button[aria-checked="true"]{color:var(--seal)}
+.p15-wish button[aria-checked="true"]::before{border-color:rgba(199,72,45,.72)}
+.p15-wish button[aria-checked="true"]::after{opacity:.92;transform:rotate(-42deg) scale(1)}
+
+.p15-line{display:block;margin-top:2px}
+.p15-line input{
+  width:78%;padding:5px 2px 4px;border:0;border-bottom:1px solid rgba(29,24,18,.42);
+  background:transparent;font-family:var(--kai);font-size:17px;letter-spacing:.06em;
+  color:var(--ink);outline:none;
+}
+.p15-line input::placeholder{color:rgba(29,24,18,.26)}
+.p15-line input:focus{border-bottom-color:var(--seal)}
+.p15-hint{
+  margin:9px 0 0;font-family:var(--mono);font-size:13px;letter-spacing:.1em;
+  color:rgba(29,24,18,.36);
+}
+
+/* 封存卡：侧栏里的一张卡 */
+.p15-card{
+  position:relative;width:310px;height:396px;margin:0 auto;
+  padding:24px 22px 18px;
+  background:
+    radial-gradient(120% 80% at 20% 0%,#FEF8E8,#F6EACD 58%,#EADBB6);
+  box-shadow:0 14px 26px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.8),
+             inset 0 0 44px rgba(150,112,58,.14);
+  transform:rotate(-1.1deg);
+}
+.p15-card::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:256px;opacity:.06;mix-blend-mode:multiply;
+}
+.c15-no{
+  margin:0;font-family:var(--mono);font-size:13px;letter-spacing:.2em;
+  color:rgba(29,24,18,.44);
+}
+.c15-t{
+  margin:9px 0 20px;font-size:17px;font-weight:600;letter-spacing:.06em;
+  padding-bottom:10px;border-bottom:1.4px solid rgba(29,24,18,.42);
+}
+.c15-row{
+  display:grid;grid-template-columns:44px 1fr;gap:8px;align-items:baseline;
+  padding:14px 0;border-bottom:1px dotted rgba(78,113,131,.42);
+}
+.c15-row span{
+  font-family:var(--mono);font-size:13px;letter-spacing:.18em;
+  color:rgba(78,113,131,.9);
+}
+.c15-row b{
+  font-family:var(--kai);font-size:17px;font-weight:400;letter-spacing:.05em;
+  color:rgba(29,24,18,.9);word-break:break-all;line-height:1.7;
+}
+.c15-f{
+  margin:18px 0 0;font-family:var(--mono);font-size:13px;line-height:1.75;
+  letter-spacing:.04em;color:rgba(29,24,18,.34);
+}
+/* 还没落章时，卡上留一个虚线章位，别让右下角空着 */
+.c15-slot{
+  position:absolute;right:16px;bottom:14px;width:78px;height:78px;
+  display:grid;place-items:center;border-radius:50%;
+  border:1px dashed rgba(180,68,44,.42);
+  font-family:var(--kai);font-size:13px;letter-spacing:.2em;
+  color:rgba(180,68,44,.5);text-align:center;text-indent:.2em;
+}
+.p15-card:has(.c15-seal.is-on) .c15-slot{display:none}
+
+.c15-seal{
+  position:absolute;right:16px;bottom:14px;width:78px;height:78px;
+  opacity:0;transform:rotate(-9deg) scale(1.4);transform-origin:center;
+  mix-blend-mode:multiply;
+  transition:opacity .2s var(--ease),transform .22s var(--ease);
+}
+.c15-seal.is-on{opacity:.9;transform:rotate(-9deg) scale(1)}
+.c15-seal svg{width:100%;height:100%}
+
+/* 两个动作不做成网页按钮：
+   落章＝纸上的一个朱红方框（像盖戳处），导出＝一行小字加虚线。
+   没填完时方框是虚线、字是淡的，填完才变成实线朱红。 */
+.p15-do{
+  display:block;width:300px;margin:12px auto 0;padding:10px 0 9px;
+  font-family:var(--kai);font-size:15px;letter-spacing:.2em;text-indent:.2em;
+  background:none;color:var(--seal);border:1px solid rgba(180,68,44,.6);
+  box-shadow:none;transform:rotate(-.3deg);
+  transition:background .18s var(--ease),border-color .18s var(--ease),color .18s var(--ease);
+}
+.p15-do:not(:disabled):hover{background:rgba(180,68,44,.07);border-color:var(--seal);color:#9A341F}
+.p15-do:disabled{
+  color:rgba(180,68,44,.72);border-style:dashed;border-color:rgba(180,68,44,.55);
+  cursor:default;
+}
+.p15-dl{
+  display:block;width:auto;margin:8px auto 0;padding:2px 1px 3px;
+  font-family:var(--mono);font-size:13px;letter-spacing:.14em;
+  background:none;color:rgba(29,24,18,.54);box-shadow:none;
+  border-bottom:1px dotted rgba(29,24,18,.38);
+  transition:color .18s var(--ease),border-color .18s var(--ease);
+}
+.p15-dl:not(:disabled):hover{color:var(--ink);border-bottom-color:rgba(29,24,18,.7);background:none}
+.p15-dl:disabled{color:rgba(29,24,18,.26);border-bottom-color:rgba(29,24,18,.16);cursor:default}
+.p15-state{
+  width:310px;margin:12px auto 0;font-family:var(--mono);font-size:13px;
+  letter-spacing:.05em;line-height:1.8;text-align:center;color:rgba(29,24,18,.42);
+}
+
+@media (max-width:820px){
+  .p15-card{width:auto;height:auto;margin:0}
+  .p15-do,.p15-dl{width:100%}
+  .p15-wish{flex-wrap:wrap}
+}

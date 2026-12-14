@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>痕迹备忘录 · 视觉与施工规范 v1</title>
+<link rel="stylesheet" href="shared/base.css">
+<style>
+/* ============================================================
+   规范页：一张贴在群里的施工图。不是作品的一页，是给 A/B 看的。
+   ============================================================ */
+body{
+  background:
+    radial-gradient(900px 520px at 12% -6%,rgba(255,206,140,.10),transparent 62%),
+    linear-gradient(160deg,#2A2017,#191209 70%,#120C07);
+  min-height:100vh;padding:46px 20px 90px;
+}
+.paper{
+  max-width:1000px;margin:0 auto;padding:52px 58px 64px;
+  background:
+    radial-gradient(120% 80% at 14% 0%,#FEF9EB,#FBF3DE 40%,#F4E7C9 78%,#EADAB4);
+  box-shadow:0 30px 70px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.8),
+             inset 0 0 120px rgba(150,112,58,.13);
+  position:relative;
+}
+.paper::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:256px;opacity:.05;mix-blend-mode:multiply;
+}
+.paper > *{position:relative}
+
+.sp-head{border-bottom:2px solid rgba(199,72,45,.85);padding-bottom:16px;margin-bottom:8px}
+.sp-meta{
+  display:flex;gap:14px;margin:0 0 10px;font-family:var(--mono);font-size:9px;
+  letter-spacing:.18em;color:rgba(29,24,18,.44);
+}
+.sp-meta .sp{flex:1}
+.sp-head h1{margin:0;font-size:38px;font-weight:600;letter-spacing:.06em}
+.sp-head p{margin:10px 0 0;font-size:15px;line-height:1.9;color:rgba(29,24,18,.72);max-width:720px}
+
+section{margin-top:44px}
+h2{
+  margin:0 0 4px;font-size:23px;font-weight:600;letter-spacing:.03em;
+  display:flex;align-items:baseline;gap:12px;
+}
+h2 span{
+  font-family:var(--mono);font-size:9px;letter-spacing:.2em;
+  color:var(--seal);font-weight:400;
+}
+h2 + .sub{margin:8px 0 22px;font-size:14px;line-height:1.9;color:rgba(29,24,18,.6)}
+h3{margin:26px 0 10px;font-size:15px;font-weight:600;letter-spacing:.02em}
+p{font-size:14.5px;line-height:2.0;color:rgba(29,24,18,.82)}
+
+/* 色板 */
+.sw{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:6px 0 0}
+.sw div{border:1px solid rgba(29,24,18,.16)}
+.sw i{display:block;height:78px}
+.sw b{display:block;padding:9px 10px 3px;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em}
+.sw em{display:block;padding:0 10px 10px;font-style:normal;font-family:var(--mono);font-size:8.5px;line-height:1.7;color:rgba(29,24,18,.5)}
+
+/* 字号阶 */
+.type{width:100%;border-collapse:collapse;margin-top:6px}
+.type th,.type td{
+  text-align:left;padding:11px 10px;border-bottom:1px solid rgba(29,24,18,.14);
+  vertical-align:baseline;
+}
+.type th{font-family:var(--mono);font-size:8px;letter-spacing:.16em;color:rgba(29,24,18,.4);font-weight:400}
+.type td.px{font-family:var(--mono);font-size:9px;color:rgba(78,113,131,.95);width:74px}
+.type td.use{font-size:12px;color:rgba(29,24,18,.62)}
+
+/* 组件样例 */
+.demos{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:8px}
+.demo{border:1px dashed rgba(29,24,18,.22);padding:18px;position:relative}
+.demo .cap{
+  position:absolute;right:9px;top:7px;font-family:var(--mono);font-size:7.5px;
+  letter-spacing:.16em;color:rgba(29,24,18,.36);
+}
+.demo .box{height:84px;position:relative;margin-bottom:6px}
+
+/* 禁 / 许 两栏 */
+.rule2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.rule2 ul{margin:6px 0 0;padding:0;list-style:none}
+.rule2 li{
+  padding:7px 0 7px 20px;position:relative;font-size:13.5px;line-height:1.8;
+  border-bottom:1px dotted rgba(29,24,18,.16);
+}
+.rule2 li::before{position:absolute;left:0;top:7px;font-family:var(--mono);font-size:11px}
+.bad li::before{content:"✕";color:rgba(29,24,18,.4)}
+.good li::before{content:"✓";color:var(--seal)}
+.rule2 h4{
+  margin:0;font-family:var(--mono);font-size:9px;letter-spacing:.2em;font-weight:400;
+  color:rgba(29,24,18,.46);
+}
+
+/* 页面状态表 */
+.status{width:100%;border-collapse:collapse;margin-top:6px}
+.status th,.status td{
+  text-align:left;padding:9px 8px;border-bottom:1px solid rgba(29,24,18,.14);font-size:13px;
+}
+.status th{font-family:var(--mono);font-size:8px;letter-spacing:.14em;color:rgba(29,24,18,.4);font-weight:400}
+.status td:first-child{font-family:var(--mono);font-size:9.5px;color:rgba(78,113,131,.95)}
+.status .ok{color:var(--seal)}
+.status .wip{color:rgba(29,24,18,.45)}
+
+/* 代码块 */
+pre{
+  margin:12px 0 0;padding:16px 18px;overflow:auto;
+  background:rgba(29,24,18,.055);border-left:2px solid rgba(199,72,45,.55);
+  font-family:var(--mono);font-size:11px;line-height:1.85;color:rgba(29,24,18,.86);
+}
+code{font-family:var(--mono);font-size:12px;background:rgba(29,24,18,.06);padding:1px 4px}
+.note{
+  margin:16px 0 0;padding:12px 16px;background:rgba(199,72,45,.055);
+  border-left:2px solid rgba(199,72,45,.5);font-size:13.5px;line-height:1.9;
+}
+.note b{font-weight:600;color:var(--seal)}
+.foot{margin-top:52px;padding-top:14px;border-top:1px solid rgba(29,24,18,.24);
+  font-family:var(--mono);font-size:8px;letter-spacing:.12em;color:rgba(29,24,18,.36)}
+@media (max-width:860px){
+  .paper{padding:30px 22px 40px}
+  .sw{grid-template-columns:repeat(2,1fr)}
+  .demos,.rule2{grid-template-columns:1fr}
+  .sp-head h1{font-size:27px}
+}
+</style>
+</head>
+<body>
+<div class="paper">
+
+<header class="sp-head">
+  <p class="sp-meta">
+    <span>TRACE · SPEC v1</span><span>2025.12</span>
+    <span class="sp">视觉与施工规范</span><span>组员 C 维护</span>
+  </p>
+  <h1>痕迹备忘录 · 视觉与施工规范</h1>
+  <p>这份规范只有一个目的：四个人做出来的十八页，看起来像同一本簿子里的十八张纸。你只要照着改自己那一页的正文和图，别的别动。</p>
+</header>
+
+<!-- ============ 1 ============ -->
+<section>
+  <h2><span>01</span>它是什么，不是什么</h2>
+  <p class="sub">先立规矩，再谈好看。这一页的五条，比后面所有色值和字号都重要。</p>
+  <div class="rule2">
+    <div class="bad">
+      <h4>不要</h4>
+      <ul>
+        <li>不要做成网页：不要卡片、圆角、投影按钮、按钮组</li>
+        <li>不要用渐变色块、紫蓝配色、玻璃拟态</li>
+        <li>不要每页一条导航栏，不要页码进度条</li>
+        <li>不要元素依次飞入、悬停放大、滚动触发一堆动画</li>
+        <li>不要 emoji、线性图标、无意义的插画</li>
+        <li>不要“赋能”“一站式”“打造”这类话</li>
+      </ul>
+    </div>
+    <div class="good">
+      <h4>要</h4>
+      <ul>
+        <li>要像纸：一张摊在深色木桌上的纸，有纸纹、有压痕、有旧</li>
+        <li>只用四种墨：炭黑、档案蓝、印章朱、橄榄褐</li>
+        <li>全站只有一种导航：右侧四张索引签（四幕）</li>
+        <li>全站只有两个动作：翻页（推纸）、落章（盖章）</li>
+        <li>符号用印刷符号：●◐◍✕—、①②③、01/02/03</li>
+        <li>能引原文就引原文，能给数字就给数字，标条款号</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section>
+  <h2><span>02</span>颜色：四色纪律</h2>
+  <p class="sub">整站没有第五种颜色。写字用炭黑，表格线用档案蓝，强调只用印章朱一点红。所有颜色都写成变量，不要手打色值。</p>
+  <div class="sw">
+    <div><i style="background:#1D1812"></i><b>--ink</b><em>炭墨 #1D1812　正文、标题</em></div>
+    <div><i style="background:#4E7183"></i><b>--archive</b><em>档案蓝 #4E7183　表线、编号、注释</em></div>
+    <div><i style="background:#B4442C"></i><b>--seal</b><em>印章朱 #B4442C　只给印章与结论</em></div>
+    <div><i style="background:#7A733F"></i><b>--olive</b><em>橄榄褐 #7A733F　次要标记</em></div>
+    <div><i style="background:#FCF5E3"></i><b>--paper-hi</b><em>纸高光 #FCF5E3　纸面</em></div>
+    <div><i style="background:#EBDCB8"></i><b>--paper-old</b><em>旧纸 #EBDCB8　纸边、旧件</em></div>
+    <div><i style="background:#DCC49B"></i><b>--kraft</b><em>牛皮 #DCC49B　档案袋</em></div>
+    <div><i style="background:#241C15"></i><b>--desk</b><em>深胡桃 #241C15　桌面</em></div>
+  </div>
+  <p class="note"><b>一条硬规矩</b>：红色在整页里只许出现在三处——那一页的印章、标题下的一道朱线、一个真需要标红的数字。红色多了就不再是印章，是配色。</p>
+</section>
+
+<!-- ============ 3 ============ -->
+<section>
+  <h2><span>03</span>字号阶：八级够了</h2>
+  <p class="sub">中文不靠字重拉开层次，靠字号和行距。正文行距一律 2.0 以上，宁可松。</p>
+  <table class="type">
+    <tr><th>层级</th><th>字号 / 行高</th><th>字体</th><th>用在哪</th></tr>
+    <tr><td style="font-size:40px;font-weight:600;letter-spacing:.02em">页标题</td><td class="px">40 / 1.28</td><td>思源宋／宋体 600</td><td class="use">每页唯一的大标题，左对齐，绝不居中</td></tr>
+    <tr><td style="font-size:17px">导语</td><td class="px">17 / 1.92</td><td>宋体 400</td><td class="use">标题下一到两句，把结论先说了</td></tr>
+    <tr><td style="font-size:15.5px">正文</td><td class="px">15.5 / 2.08</td><td>宋体</td><td class="use">首行缩进两字，两端对齐</td></tr>
+    <tr><td style="font-size:13.5px;font-family:KaiTi,serif">批注</td><td class="px">13.5 / 1.85</td><td>楷体</td><td class="use">页边批注、清单说明、落款</td></tr>
+    <tr><td style="font-size:11.5px">表格</td><td class="px">11.5 / 1.4</td><td>宋体</td><td class="use">表格里的结论词</td></tr>
+    <tr><td style="font-family:var(--mono);font-size:9.5px">档号 / 页码</td><td class="px">9.5</td><td>等宽</td><td class="use">TRACE-2025-001、P05 / 15</td></tr>
+    <tr><td style="font-family:var(--mono);font-size:8px">小注</td><td class="px">8</td><td>等宽</td><td class="use">格子里的时限、来源、图例</td></tr>
+    <tr><td style="font-family:var(--mono);font-size:7px">边角字</td><td class="px">7</td><td>等宽</td><td class="use">存根、撕口标签、免责小字</td></tr>
+  </table>
+</section>
+
+<!-- ============ 4 ============ -->
+<section>
+  <h2><span>04</span>母版：一页纸只有这七块</h2>
+  <p class="sub">所有内容页共用一个壳 <code>.csh</code>。你要写的东西只有两格：左边正文、右边图。别的都在壳里，别另起炉灶。</p>
+  <pre>┌─ 存根 32px（竖排档号，红虚线与纸身分开）
+│  ┌────────────────────────────────────────────┐
+│  │ TRACE-2025-001   第二幕 放久了会没   05/15   │  ← .csh-meta 等宽 8.5px
+│  │ 多久不登录，账号会被平台收回去               │  ← .csh-title 宋体 40
+│  │ 导语：一句话把结论说了                       │  ← .csh-lede 17px
+│  │ ────────────────────（一道朱线）            │
+│  │ ┌─ 正文 330px ─┐  ┌──── 图位 580px ────┐   │
+│  │ │ .cm 里的段落  │  │ .figslot            │   │
+│  │ │ 引文 .quote   │  │ 图 + 图注            │   │
+│  │ │ 数字 .num     │  │                     │   │
+│  │ └───────────────┘  └─────────────────────┘   │
+│  │ 来源小字 ─────────────  P05 / 15   〔印章〕  │  ← .csh-foot
+└──┴────────────────────────────────────────────┘</pre>
+  <p class="note">正文栏 330px 大约装 <b>480–560 字</b>（含小标题）；图位 580×430。字数超了就把次要段落挪到图注里，别缩小字号。</p>
+
+  <h3>写正文只准用这三个类</h3>
+  <pre>&lt;p&gt;　　　　　　 普通段落（自动首行缩进两字，两端对齐）
+&lt;p class="quote"&gt; 引一句原话（左侧一道短朱线，下面配 &lt;cite&gt; 出处）
+&lt;p class="num"&gt;   一个数字单独一行（&lt;b&gt;31&lt;/b&gt; 会变成朱色大字）</pre>
+
+  <h3>插图位怎么填</h3>
+  <p>骨架页里的 <code>.figslot.is-todo</code> 是虚线制版框，里面写着“要画什么”。填的时候：</p>
+  <pre>把 .figslot 里的 &lt;div class="fs-canvas"&gt;…&lt;/div&gt; 整个换掉，
+换成你的 &lt;svg&gt;（或 &lt;canvas&gt;），
+再去掉 figure 上的 is-todo 类 —— 虚线和“待制图”角标就消失了。
+图注写在 &lt;figcaption&gt; 里，一行，8px 等宽字。</pre>
+</section>
+
+<!-- ============ 5 ============ -->
+<section>
+  <h2><span>05</span>组件：六个材质，够用全站</h2>
+  <div class="demos">
+    <div class="demo"><span class="cap">M01 纸</span>
+      <div class="box" style="background:radial-gradient(120% 90% at 18% 0%,#FEF8E9,#FCF5E2 34%,#F8EDD2 72%,#EFDDB8);box-shadow:0 6px 14px rgba(0,0,0,.34),inset 0 0 30px rgba(150,112,58,.18)"></div>
+      <p class="use" style="font-size:11.5px;color:rgba(29,24,18,.6);margin:0">四层：底色渐变 + 噪声纸纹 + 四角霉点 + 内侧压暗。少一层就像色块。</p>
+    </div>
+    <div class="demo"><span class="cap">M02 撕齿</span>
+      <div class="box" style="background:#F6E9CE;box-shadow:0 6px 14px rgba(0,0,0,.3);-webkit-mask:linear-gradient(#000 0 0) left top/calc(100% - 7px) 100% no-repeat,radial-gradient(3px at 100% 50%,#0000 96%,#000) right top/7px 100% repeat-y;mask:linear-gradient(#000 0 0) left top/calc(100% - 7px) 100% no-repeat,radial-gradient(3px at 100% 50%,#0000 96%,#000) right top/7px 100% repeat-y"></div>
+      <p class="use" style="font-size:11.5px;color:rgba(29,24,18,.6);margin:0">只出现在纸的右侧或上沿，表示“从本子上撕下来的”。别四边都撕。</p>
+    </div>
+    <div class="demo"><span class="cap">M03 印章</span>
+      <div class="box"><span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-8deg);width:74px;height:74px;display:block" id="demo-seal"></span></div>
+      <p class="use" style="font-size:11.5px;color:rgba(29,24,18,.6);margin:0">双圈朱文，边缘用噪波咬出缺口，压在纸上用 multiply。每页一枚，进页时落下。</p>
+    </div>
+    <div class="demo"><span class="cap">M04 桌面小物</span>
+      <div class="box" style="background:linear-gradient(158deg,#3B2D20,#241C15)"></div>
+      <p class="use" style="font-size:11.5px;color:rgba(29,24,18,.6);margin:0">回形针、印泥、倒下的章、铅笔、钢尺。只许待在画面外圈，不许进中间，不许抢主体。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section>
+  <h2><span>06</span>谁做哪一页，现在什么状态</h2>
+  <p class="sub">下表就是施工进度。写着“骨架”的页，壳、标题、导语、图位说明都好了，只差你的正文和图。</p>
+  <table class="status">
+    <tr><th>页</th><th>标题</th><th>正文</th><th>图</th><th>状态</th></tr>
+    <tr><td>P01</td><td>拆封</td><td>C</td><td>C</td><td class="ok">完成</td></tr>
+    <tr><td>P02</td><td>同一个账号，在七家平台上结局不同</td><td>C</td><td>C</td><td class="ok">完成</td></tr>
+    <tr><td>P03</td><td>立遗嘱的 90 后，遗嘱里多了哪一行</td><td>A</td><td>A</td><td class="wip">骨架</td></tr>
+    <tr><td>P04</td><td>四道门：账号、内容、钱、纪念各卡在哪</td><td>A</td><td>B</td><td class="wip">骨架</td></tr>
+    <tr><td>P05</td><td>【幕扉】第二幕 放久了会没</td><td>C</td><td>C</td><td class="ok">完成</td></tr>
+    <tr><td>P06</td><td>多久不登录，账号会被平台收回去</td><td>A</td><td>B</td><td class="wip">骨架</td></tr>
+    <tr><td>P07</td><td>平台清号时，清掉的到底是哪几样东西</td><td>B</td><td>B</td><td class="wip">骨架</td></tr>
+    <tr><td>P08</td><td>账号归平台，你只有使用权</td><td>B</td><td>B</td><td class="wip">骨架</td></tr>
+    <tr><td>P09</td><td>条款里写了纪念账号，产品里找不到入口</td><td>A</td><td>B</td><td class="wip">骨架</td></tr>
+    <tr><td>P10</td><td>【幕扉】第三幕 只剩钱</td><td>C</td><td>C</td><td class="ok">完成</td></tr>
+    <tr><td>P11</td><td>能拿回来的只有余额，聊天记录不行</td><td>B</td><td>A</td><td class="wip">骨架</td></tr>
+    <tr><td>P12</td><td>真实发生过的几次继承</td><td>B</td><td>A</td><td class="wip">骨架</td></tr>
+    <tr><td>P13</td><td>只有 B 站能生前预设，运营权仍在平台</td><td>A</td><td>A</td><td class="wip">骨架</td></tr>
+    <tr><td>P14</td><td>三个人，三种想要的处置方式</td><td>B</td><td>B</td><td class="wip">骨架</td></tr>
+    <tr><td>P15</td><td>七家协议比对：多数用的是同一套模板</td><td>B</td><td>B</td><td class="wip">骨架</td></tr>
+    <tr><td>P16</td><td>【幕扉】第四幕 由你决定</td><td>C</td><td>C</td><td class="ok">完成</td></tr>
+    <tr><td>P17</td><td>今天就能做的几件事</td><td>C</td><td>C</td><td class="ok">完成</td></tr>
+    <tr><td>P18</td><td>保管期限：这一栏留给你填</td><td>C</td><td>C</td><td class="ok">完成（组长可改写文案）</td></tr>
+  </table>
+  <p class="note">A/B 分工按上面填；谁先交谁先上，不用等。改完在群里说一句“P05 已交”，我统一过一遍版式。</p>
+</section>
+
+<!-- ============ 7 ============ -->
+<section>
+  <h2><span>07</span>技术约定：别动的和随便动的</h2>
+  <h3>文件</h3>
+  <pre>index.html           ← 整站唯一入口，十八页都在这一个文件里
+shared/base.css      ← 纸、墨、色值、桌面、印章（C 维护，别改）
+shared/layout.css    ← 母版、翻页、图位、批注（C 维护，别改）
+shared/p01.css       ← 封面
+shared/p02.css       ← 对照表
+shared/p1415.css     ← 清单与收尾
+shared/app.js        ← 翻页、定位、落章、备忘表（C 维护，别改）</pre>
+
+  <h3>页面怎么写</h3>
+  <pre>&lt;section class="pg" data-page="5" data-sec="2"
+         data-title="多久不登录，账号会被平台收回去"
+         data-seal="放久了会没"&gt;
+  &lt;article class="csh"&gt; … &lt;/article&gt;
+&lt;/section&gt;</pre>
+  <p>四个 <code>data-</code> 属性就是这一页的全部身份：<code>data-page</code> 决定它排第几，<code>data-sec</code> 决定它归哪一幕，<code>data-title</code> 会进 P01 那张备忘表，<code>data-seal</code> 是这一页的印章。改标题只改这一处，备忘表自动跟着变。</p>
+
+  <h3>数据只走一条路</h3>
+  <pre>TraceApp.setState({ … })      // 写
+TraceApp.getState()           // 读
+// 不许直接碰 sessionStorage：整站只存一个键，乱写会互相覆盖</pre>
+
+  <h3>断网也得能跑</h3>
+  <p>不许引任何字体 CDN、图片 CDN、图表库 CDN。字体全部用系统栈（思源宋 / 宋体 / 楷体 / 等宽）。图全部手写 SVG 或 canvas，颜色只许用 <code>var(--ink) var(--archive) var(--seal) var(--brass)</code>。</p>
+</section>
+
+<div class="foot">
+  TRACE · SPEC v1　｜　维护：组员 C　｜　改了 <code>shared/</code> 里的东西，一定要在群里说一声，否则四个人的页会一起变形
+</div>
+
+</div>
+
+<script src="shared/app.js"></script>
+<script>
+/* 规范页也把印章画出来，让人看到实物 */
+document.getElementById('demo-seal').innerHTML = '<span style="display:block;width:74px;height:74px">' +
+  sealSVG('未拆封', 74) + '</span>';
+</script>
+</body>
+</html>
