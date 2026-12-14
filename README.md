@@ -6,7 +6,8 @@
 
 ## 在线看
 
-- 正式链接：`（部署后填在这里）`
+- 正式链接（GitHub Pages）：<https://annawhsdovf.github.io/henji-memo/>
+- 仓库地址：<https://github.com/annawhsdovf/henji-memo>
 - 本地看：双击 `index.html` 即可，不需要装任何东西，也不需要联网。
 
 ## 怎么翻

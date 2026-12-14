@@ -100,7 +100,7 @@
 <main class="sheet"><div class="inner">
   <p class="kicker">TRACE-2025-001　｜　组内传递稿　｜　2026.12.14</p>
   <h1>痕迹备忘录 · 作品包说明</h1>
-  <p class="sub">这一页是给组员看的：包里有啥、在线链接怎么用、十八页各归谁、自己那几页怎么改。<br>不用装任何软件，也不用注册任何建站平台。</p>
+  <p class="sub">这一页是给组员看的：包里有啥、在线链接怎么用、十八页各归谁、自己那几页怎么改。<br>网页已经搭上线（GitHub Pages），下面第一个链接就是交作业的正式地址。</p>
   <div class="stamp">组内<br>传阅</div>
   <span class="rule"></span>
 
@@ -108,18 +108,23 @@
   <ul>
     <li><b>自己看</b>：把压缩包解压，双击 <code>index.html</code>（Edge / Chrome 都行），断网也能跑。</li>
     <li><b>发群里</b>：整包发，<b>不要只发 index.html</b>——它要带上同目录的 <code>shared/</code> 才有样式和翻页。</li>
-    <li><b>在线看 / 在线改</b>：用下面两个链接（浏览器直接打开，不用装东西）。</li>
+    <li><b>在线看 / 在线改</b>：用下面这三个链接（浏览器直接打开，不用装东西）。</li>
   </ul>
   <div class="links">
     <div class="link-card">
-      <small>在线浏览 · 发群里谁都能打开</small>
-      <b>直接体验整站</b>
-      <span><a href="https://workbuddy.link/p/sBbgegwlnYAxs51EKIs3DO" target="_blank" rel="noopener">https://workbuddy.link/p/sBbgegwlnYAxs51EKIs3DO</a></span>
+      <small>正式在线地址 · GitHub Pages · 交作业用这个</small>
+      <b>痕迹备忘录 · 网页</b>
+      <span><a href="https://annawhsdovf.github.io/henji-memo/" target="_blank" rel="noopener">https://annawhsdovf.github.io/henji-memo/</a></span>
     </div>
     <div class="link-card">
-      <small>协作编辑 · 组员登录后可一起改</small>
-      <b>WorkBuddy 资料库</b>
-      <span><a href="https://www.workbuddy.cn/space/d/sBbgegwlnYAxs51EKIs3DO" target="_blank" rel="noopener">https://www.workbuddy.cn/space/d/sBbgegwlnYAxs51EKIs3DO</a></span>
+      <small>源代码仓库 · 改稿都在这里 · 改完自动重新上线</small>
+      <b>GitHub · henji-memo</b>
+      <span><a href="https://github.com/annawhsdovf/henji-memo" target="_blank" rel="noopener">https://github.com/annawhsdovf/henji-memo</a></span>
+    </div>
+    <div class="link-card">
+      <small>备用浏览 · 校园网打不开 GitHub 时用这个</small>
+      <b>WorkBuddy 资料库快照</b>
+      <span><a href="https://workbuddy.link/p/sBbgegwlnYAxs51EKIs3DO" target="_blank" rel="noopener">https://workbuddy.link/p/sBbgegwlnYAxs51EKIs3DO</a></span>
     </div>
   </div>
 
@@ -185,14 +190,16 @@
     ③ 不要自己加页或删页（页码和备忘表是全局联动的，要动先找 C）；<br>
     ④ 只改文案时页面刷新就生效；如果动了 <code>shared/</code> 里的样式或脚本，记得把 <code>index.html</code> 顶部引用里的 <code>?v=9</code> 数字加一，避免老师那边看到旧缓存。
   </div>
+  <p><b>改完怎么上线</b>：把你的 GitHub 用户名发给 C，被加进仓库后就能直接改。两种方式都行——① 在 GitHub 网页上打开 <code>index.html</code> 点铅笔图标改，提交到 <code>main</code> 分支；② 本地改完 <code>git push</code>。推送后 GitHub Pages 会在一两分钟内自动重新发布，<b>不要改 GitHub 网页上的 Settings / Pages</b>。</p>
 
-  <h2><em>05</em>老师文件里有没有指定建站平台？</h2>
-  <p><b>没有指定，也不需要。</b>两份老师材料都翻过了：</p>
+  <h2><em>05</em>网页搭在哪？怎么交？</h2>
+  <p><b>已经搭在 GitHub Pages 上了。</b>老师课上说的是把网页真正做出来、放上线，GitHub Pages、Netlify 这类静态托管都行。我们用的是 GitHub Pages，整站零构建，推上去就自动发布：</p>
   <ul>
-    <li><b>《工作流.rar》</b>：是课堂包「高考选科选题 Agent：分步课堂包」，共 7 轮（启动 Agent → 启发问题 → 查证设计 → 来源核验 → 反方编辑审议 → 修改复核 → 选题定稿）。全篇讲的是怎么和 AI 协作、怎么核证据，<b>没有提到任何建站平台或网页制作工具</b>。</li>
-    <li><b>《痕迹备忘录-P01与P15网页制作提示词（组员执行版）.docx》</b>：写明了技术基线——<b>原生 HTML5 + CSS3 + Vanilla JS，零框架、零 CDN，单页可离线跑通</b>；验收要求「断网 + 用 file:// 双击打开，全流程跑通、Network 面板零请求」；交付物是文件夹（<code>p01.html</code>、<code>p15.html</code>、<code>shared/base.css</code>、<code>shared/app.js</code>、<code>shared/export.js</code>、<code>assets/…</code>）。</li>
+    <li><b>正式地址</b>：<code>https://annawhsdovf.github.io/henji-memo/</code>（国内网络一般能直接打开，不用科学上网）</li>
+    <li><b>源代码仓库</b>：<code>https://github.com/annawhsdovf/henji-memo</code>（改稿、提 issue、看历史版本都在这里）</li>
+    <li><b>备选</b>：同一份文件夹原样拖进 Netlify Drop / Vercel / 腾讯云 EdgeOne Pages 也能直接上线，不用改任何代码</li>
   </ul>
-  <p>结论：最终交的仍然是一个<b>纯静态文件夹 / 压缩包</b>，双击就能看；在线链接只是方便大家传阅和改稿的临时载体。我们现在是「一个 <code>index.html</code> 装十八页 + <code>shared/</code>」的单页结构，和老师要求的「零框架、零 CDN、离线可跑」一致。需要向老师报备的两点：<b>页数由 15 页变成 18 页</b>（四幕各加了一张幕扉 P05 / P10 / P16），以及<b>文件名用 index.html 而非 p01.html / p15.html</b>（内容都在这一个文件里）。</p>
+  <p>技术基线仍然照着老师提示词来：<b>原生 HTML5 + CSS3 + Vanilla JS，零框架、零 CDN</b>，断网双击 <code>index.html</code> 也能完整跑通。所以交作业时可以<b>链接和压缩包一起给</b>：链接是在线的网页，压缩包是离线备份。<br>需要向老师报备的两点：<b>页数由 15 页变成 18 页</b>（四幕各加了一张幕扉 P05 / P10 / P16），以及<b>文件名用 index.html 而非 p01.html / p15.html</b>（内容都在这一个文件里）。</p>
 
   <h2><em>06</em>版本与联系</h2>
   <ul>
