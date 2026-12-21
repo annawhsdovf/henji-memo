@@ -100,14 +100,14 @@
 <main class="sheet"><div class="inner">
   <p class="kicker">TRACE-2025-001　｜　组内传递稿　｜　2026.12.14</p>
   <h1>痕迹备忘录 · 作品包说明</h1>
-  <p class="sub">这一页是给组员看的：包里有啥、在线链接怎么用、十八页各归谁、自己那几页怎么改。<br>网页已经搭上线（GitHub Pages），下面第一个链接就是交作业的正式地址。</p>
+  <p class="sub">这一页是给组员看的：包里有啥、在线链接怎么用、十八页各归谁、自己那几页怎么改。<br>网页已经搭上线（GitHub Pages），当前是 v10 单文件版：组员文案与图表已同步，P14 改为预设结果，P18 可填写。</p>
   <div class="stamp">组内<br>传阅</div>
   <span class="rule"></span>
 
   <h2><em>01</em>三十秒上手</h2>
   <ul>
     <li><b>自己看</b>：把压缩包解压，双击 <code>index.html</code>（Edge / Chrome 都行），断网也能跑。</li>
-    <li><b>发群里</b>：整包发，<b>不要只发 index.html</b>——它要带上同目录的 <code>shared/</code> 才有样式和翻页。</li>
+    <li><b>发群里</b>：现在的 <code>index.html</code> 是单文件版，单独发也能完整打开；整包发更稳，<code>shared/</code> 留作早期版本回溯。</li>
     <li><b>在线看 / 在线改</b>：用下面这三个链接（浏览器直接打开，不用装东西）。</li>
   </ul>
   <div class="links">
@@ -122,8 +122,8 @@
       <span><a href="https://github.com/annawhsdovf/henji-memo" target="_blank" rel="noopener">https://github.com/annawhsdovf/henji-memo</a></span>
     </div>
     <div class="link-card">
-      <small>备用浏览 · 校园网打不开 GitHub 时用这个</small>
-      <b>WorkBuddy 资料库快照</b>
+      <small>旧版备用浏览 · 校园网打不开 GitHub 时先看这个</small>
+      <b>WorkBuddy 资料库快照（v9）</b>
       <span><a href="https://workbuddy.link/p/sBbgegwlnYAxs51EKIs3DO" target="_blank" rel="noopener">https://workbuddy.link/p/sBbgegwlnYAxs51EKIs3DO</a></span>
     </div>
   </div>
@@ -138,37 +138,31 @@
   <h2><em>02</em>包里有什么</h2>
 <pre>痕迹备忘录_作品包/
 ├─ 使用说明.html          ← 本页
-├─ index.html             ← 整站唯一入口，十八页都在这一个文件里
+├─ index.html             ← 当前正式版：18 页 + 样式 + 脚本 + 图表全内联，单文件可离线跑
 ├─ 视觉规范.html          ← 色值、组件、施工进度、写法约定
-├─ shared/
-│   ├─ base.css           ← 全站色值、纸、印章、桌面（C 维护，别改）
-│   ├─ layout.css         ← 书页母版、翻页条、幕扉（C 维护，别改）
-│   ├─ p01.css            ← 封面专用
-│   ├─ p02.css            ← 对照表专用
-│   ├─ p1415.css          ← 清单与封存页专用
-│   └─ app.js             ← 翻页、标签高亮、状态机（C 维护，别改）
-└─ 预览截图/              ← 8 张 1440×900 关键屏（封面、对照表、三张幕扉、封存页等）</pre>
+├─ shared/                ← 早期外链样式备份，当前正式版不再引用，别拿来改稿
+└─ 预览截图/              ← 关键屏，方便不看网页时快速核对版式</pre>
 
   <h2><em>03</em>十八页，谁做哪页，现在什么状态</h2>
-  <p>写着「骨架」的页，壳子、标题、导语、图位说明都搭好了，只差你的正文和图；写着「完成」的页是 C 组已经做完的。</p>
+  <p>下表是 v10 同步后的状态：「已同步」表示组员发来的正文和图表已经合进正式单文件版；「完成」表示 C 组负责的页面。改稿时仍按表里的分工找对应的人。</p>
   <table>
     <thead><tr><th>页</th><th>幕</th><th>标题</th><th>正文</th><th>图</th><th>状态</th></tr></thead>
     <tbody>
       <tr><td class="n">P01</td><td class="n">一</td><td>拆封：先从袋子里抽出一张空表</td><td class="n">C</td><td class="n">C</td><td class="ok">完成</td></tr>
       <tr><td class="n">P02</td><td class="n">一</td><td>同一个账号，在七家平台上结局不同</td><td class="n">C</td><td class="n">C</td><td class="ok">完成</td></tr>
-      <tr><td class="n">P03</td><td class="n">一</td><td>立遗嘱的 90 后，遗嘱里多了哪一行</td><td class="n">A</td><td class="n">A</td><td class="wip">骨架</td></tr>
-      <tr><td class="n">P04</td><td class="n">一</td><td>四道门：账号、内容、钱、纪念各卡在哪</td><td class="n">A</td><td class="n">B</td><td class="wip">骨架</td></tr>
+      <tr><td class="n">P03</td><td class="n">一</td><td>立遗嘱的 90 后，遗嘱里多了哪一行</td><td class="n">A</td><td class="n">A</td><td class="ok">已同步</td></tr>
+      <tr><td class="n">P04</td><td class="n">一</td><td>四道门：账号、内容、钱、纪念各卡在哪</td><td class="n">A</td><td class="n">B</td><td class="ok">已同步</td></tr>
       <tr><td class="n">P05</td><td class="n">二</td><td>【幕扉】第二幕　放久了会没</td><td class="n">C</td><td class="n">C</td><td class="ok">完成</td></tr>
-      <tr><td class="n">P06</td><td class="n">二</td><td>多久不登录，账号会被平台收回去</td><td class="n">A</td><td class="n">B</td><td class="wip">骨架</td></tr>
-      <tr><td class="n">P07</td><td class="n">二</td><td>平台清号时，清掉的到底是哪几样东西</td><td class="n">B</td><td class="n">B</td><td class="wip">骨架</td></tr>
-      <tr><td class="n">P08</td><td class="n">二</td><td>账号归平台，你只有使用权</td><td class="n">B</td><td class="n">B</td><td class="wip">骨架</td></tr>
-      <tr><td class="n">P09</td><td class="n">二</td><td>条款里写了纪念账号，产品里找不到入口</td><td class="n">A</td><td class="n">B</td><td class="wip">骨架</td></tr>
+      <tr><td class="n">P06</td><td class="n">二</td><td>多久不登录，账号会被平台收回去</td><td class="n">A</td><td class="n">B</td><td class="ok">已同步</td></tr>
+      <tr><td class="n">P07</td><td class="n">二</td><td>平台清号时，清掉的到底是哪几样东西</td><td class="n">B</td><td class="n">B</td><td class="ok">已同步</td></tr>
+      <tr><td class="n">P08</td><td class="n">二</td><td>账号归平台，你只有使用权</td><td class="n">B</td><td class="n">B</td><td class="ok">已同步</td></tr>
+      <tr><td class="n">P09</td><td class="n">二</td><td>条款里写了纪念账号，产品里找不到入口</td><td class="n">A</td><td class="n">B</td><td class="ok">已同步</td></tr>
       <tr><td class="n">P10</td><td class="n">三</td><td>【幕扉】第三幕　只剩钱</td><td class="n">C</td><td class="n">C</td><td class="ok">完成</td></tr>
-      <tr><td class="n">P11</td><td class="n">三</td><td>能拿回来的只有余额，聊天记录不行</td><td class="n">B</td><td class="n">A</td><td class="wip">骨架</td></tr>
-      <tr><td class="n">P12</td><td class="n">三</td><td>真实发生过的几次继承</td><td class="n">B</td><td class="n">A</td><td class="wip">骨架</td></tr>
-      <tr><td class="n">P13</td><td class="n">三</td><td>只有 B 站能生前预设，运营权仍在平台</td><td class="n">A</td><td class="n">A</td><td class="wip">骨架</td></tr>
-      <tr><td class="n">P14</td><td class="n">三</td><td>三个人，三种想要的处置方式</td><td class="n">B</td><td class="n">B</td><td class="wip">骨架</td></tr>
-      <tr><td class="n">P15</td><td class="n">三</td><td>七家协议比对：多数用的是同一套模板</td><td class="n">B</td><td class="n">B</td><td class="wip">骨架</td></tr>
+      <tr><td class="n">P11</td><td class="n">三</td><td>能拿回来的只有余额，聊天记录不行</td><td class="n">B</td><td class="n">A</td><td class="ok">已同步</td></tr>
+      <tr><td class="n">P12</td><td class="n">三</td><td>真实发生过的几次继承</td><td class="n">B</td><td class="n">A</td><td class="ok">已同步</td></tr>
+      <tr><td class="n">P13</td><td class="n">三</td><td>只有 B 站能生前预设，运营权仍在平台</td><td class="n">A</td><td class="n">A</td><td class="ok">已同步</td></tr>
+      <tr><td class="n">P14</td><td class="n">三</td><td>三个人，三种想要的处置方式</td><td class="n">B</td><td class="n">B</td><td class="ok">已同步</td></tr>
+      <tr><td class="n">P15</td><td class="n">三</td><td>七家协议比对：多数用的是同一套模板</td><td class="n">B</td><td class="n">B</td><td class="ok">已同步</td></tr>
       <tr><td class="n">P16</td><td class="n">四</td><td>【幕扉】第四幕　由你决定</td><td class="n">C</td><td class="n">C</td><td class="ok">完成</td></tr>
       <tr><td class="n">P17</td><td class="n">四</td><td>今天就能做的几件事</td><td class="n">C</td><td class="n">C</td><td class="ok">完成</td></tr>
       <tr><td class="n">P18</td><td class="n">四</td><td>保管期限：这一栏留给你填</td><td class="n">C</td><td class="n">C</td><td class="ok">完成</td></tr>
@@ -179,8 +173,8 @@
   <h2><em>04</em>自己那几页怎么改</h2>
   <ol>
     <li><b>找到你的页</b>：在 <code>index.html</code> 里搜 <code>data-page="6"</code>（数字是页码），或直接搜标题文字，就能定位到那一个 <code>&lt;section&gt;</code>。每页只在自己的 section 里改，别动别人的。</li>
-    <li><b>写正文</b>：把 <code>.csh-main</code> 里的 <code>.todo</code> 和 <code>.proof</code> 两块整段删掉，换成真正的段落（沿用 <code>.cm</code> 里现成的 <code>p</code> / <code>.quote</code> / <code>.num</code> 样式，视觉规范 04 节有例子）。</li>
-    <li><b>放图</b>：把 <code>.csh-side .figslot</code> 里 <code>.fs-canvas</code> 的内容换成你自己的 <code>&lt;svg&gt;</code> 或 <code>&lt;canvas&gt;</code>，再去掉 <code>&lt;figure&gt;</code> 上的 <code>is-todo</code> 类；图注写在 <code>&lt;figcaption&gt;</code> 里。</li>
+    <li><b>写正文</b>：现在每页已有成稿段落，直接改 <code>.cm</code> 里的 <code>p</code> / <code>.quote</code> / <code>.num</code> 文字即可；沿用现成类名，不要整页重新导出，避免带回编辑器属性。</li>
+    <li><b>放图</b>：图表都在 <code>.csh-side .figslot</code> 的 <code>&lt;svg&gt;</code> 里，改文字或数值时只动对应 <code>&lt;text&gt;</code>；新增图表仍写在 <code>&lt;svg&gt;</code> 里，不引外链图片。</li>
     <li><b>改完自检</b>：浏览器里翻到这一页，确认没有文字溢出纸面、没有压到右下角箭头、四张索引签位置没变。</li>
   </ol>
   <div class="tip">
@@ -188,7 +182,7 @@
     ① 别改每页开头 <code>data-page / data-sec / data-title / data-seal</code> 和所有 <code>id</code>（翻页、索引签、备忘表、页码全靠它们）；<br>
     ② 不要引外部字体、CDN、http 图片——老师要求零框架、零 CDN、断网能跑；<br>
     ③ 不要自己加页或删页（页码和备忘表是全局联动的，要动先找 C）；<br>
-    ④ 只改文案时页面刷新就生效；如果动了 <code>shared/</code> 里的样式或脚本，记得把 <code>index.html</code> 顶部引用里的 <code>?v=9</code> 数字加一，避免老师那边看到旧缓存。
+    ④ 当前是单文件版，样式和脚本都在 <code>index.html</code> 内；不要改 <code>shared/</code>（已停用），也不要用网页编辑器整页导出。改完 Ctrl+F5 强刷验证；P14 必须写「预设结果」，P18 输入框必须能填。
   </div>
   <p><b>改完怎么上线</b>：把你的 GitHub 用户名发给 C，被加进仓库后就能直接改。两种方式都行——① 在 GitHub 网页上打开 <code>index.html</code> 点铅笔图标改，提交到 <code>main</code> 分支；② 本地改完 <code>git push</code>。推送后 GitHub Pages 会在一两分钟内自动重新发布，<b>不要改 GitHub 网页上的 Settings / Pages</b>。</p>
 
@@ -203,7 +197,7 @@
 
   <h2><em>06</em>版本与联系</h2>
   <ul>
-    <li>当前版本：<b>v9</b>（2026-12-14）—— 十八页齐全；封面拆封 / 重新封存、四张索引签跳转与高亮、封面五件小物交互、三张深牛皮幕扉、组员信息与配色统一。</li>
+    <li>当前版本：<b>v10</b>（2026-12-14）—— 组员完整文案与图表已合入单文件版；P14 统一为预设结果；P18 保管期限可填写并同步到封存卡；全站正文收紧到纸面内，不再压页脚。</li>
     <li>发现样式串位、挪位、点不动：先在浏览器里 <b>Ctrl+F5</b> 强刷一次；仍不对，把页码和截图发群里，由 C 组统一改。</li>
   </ul>
 
