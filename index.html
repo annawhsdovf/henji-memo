@@ -7017,71 +7017,79 @@ body:not(.is-scroll) .ip-rise{
 </style>
 <style id="v13-polish">
 /* ============================================================
-   v13：最后一页（P18）重排
-   1) 「一种处置」三个选项的方框与文字错位——原因是上一版把
-      padding-left 清成 0，方框和首字叠在一起。这里把方框改成
-      flex 内的实体方块，永远与文字垂直居中。
-   2) 去掉重复段落，正文、选项、输入框回到舒适字号。
-   3) 左栏放宽、封存卡收到右栏，整页不再挤在左半边。
+   v13：最后一页（P18）—— 恢复旧版封存页版面
+   旧版结构：左侧 330px 正文栏 + 右侧 310×396 的封存条 + 落章/导出按钮。
+   上一版为了不压页脚把字号压到 13.4px，又把选项的 padding-left 清成 0，
+   结果「一种处置」的方框叠在首字上。这里恢复旧版比例，只修错位并把
+   字号抬回可读范围。
    ============================================================ */
 .pg.pg15[data-page="18"] .csh-body{
-  grid-template-columns:minmax(0,1fr) 336px!important;
+  grid-template-columns:330px 1fr!important;
   column-gap:46px!important;
-  margin-top:14px!important;
+  margin-top:12px!important;
   min-height:0!important;
 }
-.pg.pg15[data-page="18"] .csh-main{overflow-y:auto!important;padding-right:8px!important}
+.pg.pg15[data-page="18"] .csh-main{overflow-y:auto!important;padding-right:6px!important}
 .pg.pg15[data-page="18"] .csh-main .cm > p{
-  font-size:15.5px!important;line-height:1.78!important;
-  margin:0 0 9px!important;text-indent:2em!important;letter-spacing:.01em!important;
+  font-size:15px!important;line-height:1.72!important;
+  margin:0 0 8px!important;text-indent:2em!important;letter-spacing:.01em!important;
 }
-.pg.pg15[data-page="18"] .p15-form{margin-top:10px!important}
+.pg.pg15[data-page="18"] .p15-form{margin-top:8px!important}
 .pg.pg15[data-page="18"] .p15-h{
-  margin:13px 0 7px!important;font-size:13px!important;line-height:1.4!important;letter-spacing:.2em!important;
-  color:rgba(44,42,36,.58)!important;
+  margin:11px 0 6px!important;font-size:13px!important;line-height:1.4!important;letter-spacing:.2em!important;
+  color:rgba(44,42,36,.64)!important;
 }
-.pg.pg15[data-page="18"] .p15-wish{margin-top:2px!important;gap:24px!important;align-items:center!important;flex-wrap:wrap!important}
+.pg.pg15[data-page="18"] .p15-wish{margin-top:2px!important;gap:16px!important;align-items:center!important;flex-wrap:wrap!important}
+/* 方框改成 flex 里的实体方块：永远和文字垂直居中，不会再压住首字 */
 .pg.pg15[data-page="18"] .p15-wish button{
-  display:inline-flex!important;align-items:center!important;gap:8px!important;
-  padding:3px 0!important;font-size:15px!important;line-height:1.4!important;letter-spacing:.05em!important;
+  display:inline-flex!important;align-items:center!important;gap:7px!important;
+  padding:2px 0!important;font-size:14px!important;line-height:1.4!important;letter-spacing:.04em!important;
+  color:rgba(44,42,36,.88)!important;
 }
+.pg.pg15[data-page="18"] .p15-wish button[aria-checked="true"]{color:var(--seal)!important}
 .pg.pg15[data-page="18"] .p15-wish button::before{
   position:static!important;flex:0 0 auto!important;
-  width:15px!important;height:15px!important;left:auto!important;top:auto!important;
+  width:14px!important;height:14px!important;left:auto!important;top:auto!important;
   transform:none!important;
 }
 .pg.pg15[data-page="18"] .p15-wish button::after{
-  left:3px!important;top:calc(50% - 4px)!important;
+  left:2px!important;top:calc(50% - 4px)!important;
 }
-.pg.pg15[data-page="18"] .p15-line{margin-top:4px!important}
+.pg.pg15[data-page="18"] .p15-line{margin-top:2px!important;display:block!important}
 .pg.pg15[data-page="18"] .p15-line input{
-  font-size:15px!important;height:32px!important;padding:3px 2px!important;width:82%!important;
-  color:#2C2A24!important;border-bottom:1.4px solid rgba(44,42,36,.55)!important;
+  font-size:15px!important;height:30px!important;padding:2px 2px!important;width:88%!important;
+  color:#2C2A24!important;border-bottom:1.3px solid rgba(44,42,36,.55)!important;
 }
 .pg.pg15[data-page="18"] .p15-line input::placeholder{color:rgba(44,42,36,.42)!important}
-.pg.pg15[data-page="18"] .p15-hint{margin-top:6px!important;font-size:13px!important;line-height:1.4!important;color:rgba(44,42,36,.52)!important}
-/* 封存卡与两个动作 */
-.pg.pg15[data-page="18"] .csh-side{gap:0!important;align-items:center!important}
-.pg.pg15[data-page="18"] .p15-card{width:310px!important;height:auto!important;min-height:0!important;padding:20px 20px 16px!important}
+.pg.pg15[data-page="18"] .p15-hint{margin-top:4px!important;font-size:13px!important;line-height:1.4!important;color:rgba(44,42,36,.6)!important}
+/* 封存条：回到旧版 310×396 的纸条比例与内边距 */
+.pg.pg15[data-page="18"] .csh-side{gap:0!important}
+.pg.pg15[data-page="18"] .p15-card{width:310px!important;height:396px!important;min-height:396px!important;padding:24px 22px 18px!important}
 .pg.pg15[data-page="18"] .csh-side p.c15-no{font-size:13px!important;line-height:1.4!important}
-.pg.pg15[data-page="18"] .csh-side p.c15-t{font-size:15px!important;line-height:1.4!important;margin:9px 0 8px!important;padding-bottom:10px!important}
+.pg.pg15[data-page="18"] .csh-side p.c15-t{
+  font-size:16px!important;line-height:1.4!important;margin:9px 0 16px!important;padding-bottom:10px!important;
+}
 .pg.pg15[data-page="18"] .csh-side div.c15-row{
-  font-size:13.5px!important;line-height:1.5!important;padding:12px 0!important;
+  font-size:13px!important;line-height:1.5!important;padding:13px 0!important;
   grid-template-columns:44px 1fr!important;gap:8px!important;
 }
 .pg.pg15[data-page="18"] .csh-side div.c15-row span{font-size:13px!important;line-height:1.5!important}
-.pg.pg15[data-page="18"] .csh-side div.c15-row b{font-size:16px!important;line-height:1.4!important}
-.pg.pg15[data-page="18"] .csh-side p.c15-f{font-size:13px!important;line-height:1.55!important;margin:9px 0 0!important;padding-right:84px!important}
-.pg.pg15[data-page="18"] .p15-do{width:310px!important;margin-top:10px!important;padding:8px 0 7px!important;font-size:14.5px!important}
-.pg.pg15[data-page="18"] .p15-dl{margin-top:6px!important;font-size:13.5px!important}
-.pg.pg15[data-page="18"] .p15-state{margin-top:5px!important;font-size:13px!important;line-height:1.5!important}
-.pg.pg15[data-page="18"] .p15-note{
-  margin-top:4px!important;font-size:13px!important;line-height:1.5!important;
-  max-width:310px!important;white-space:normal!important;text-align:center!important;
+.pg.pg15[data-page="18"] .csh-side div.c15-row b{font-size:16.5px!important;line-height:1.4!important}
+.pg.pg15[data-page="18"] .csh-side p.c15-f{
+  font-size:12.5px!important;line-height:1.7!important;margin:16px 0 0!important;padding-right:86px!important;
 }
-.pg.pg15[data-page="18"] .csh-foot{margin-top:10px!important;padding-top:8px!important}
-.pg.pg15[data-page="18"] .csh-src{font-size:13px!important;line-height:1.5!important}
-/* P14 只多出十几像素，收一点行高让它整段落在纸面内，不出现“几乎没东西可滚”的滚动条 */
+.pg.pg15[data-page="18"] .p15-do{width:300px!important;margin:12px auto 0!important;padding:9px 0 8px!important;font-size:15px!important;background:rgba(250,244,229,.82)!important}
+.pg.pg15[data-page="18"] .p15-do:disabled{background:rgba(250,244,229,.6)!important}
+.pg.pg15[data-page="18"] .p15-do:not(:disabled):hover{background:rgba(247,236,218,.95)!important}
+.pg.pg15[data-page="18"] .p15-dl{margin:7px auto 0!important;font-size:13px!important}
+.pg.pg15[data-page="18"] .p15-state{width:310px!important;margin:8px auto 0!important;font-size:13px!important;line-height:1.6!important}
+.pg.pg15[data-page="18"] .p15-note{
+  margin:6px auto 0!important;font-size:13px!important;line-height:1.5!important;
+  max-width:330px!important;white-space:normal!important;text-align:center!important;
+}
+.pg.pg15[data-page="18"] .csh-foot{margin-top:8px!important;padding-top:6px!important}
+.pg.pg15[data-page="18"] .csh-src{font-size:13px!important;line-height:1.45!important}
+/* P14 只多出十几像素，收一点行高让它整段落在纸面内 */
 .pg[data-page="14"] .csh-main .cm > p{font-size:15.4px!important;line-height:1.74!important}
 </style>
 </body>
